@@ -12,69 +12,44 @@ function Navbar() {
   };
 
   return (
-    <nav
-      style={{
-        backgroundColor: "#007bff",
-        color: "white",
-        padding: "15px 0",
-        textAlign: "center",
-      }}
-    >
-      <Link to="/" style={navLink}>
+    <nav className="navbar">
+      <Link to="/" className="nav-link">
         Home
       </Link>
-      <Link to="/register" style={navLink}>
+      <Link to="/register" className="nav-link">
         Register
       </Link>
-      <Link to="/login" style={navLink}>
+      <Link to="/login" className="nav-link">
         Login
       </Link>
-      <Link to="/post-job" style={navLink}>
+      <Link to="/post-job" className="nav-link">
         Post Job
       </Link>
-      <Link to="/jobs" style={navLink}>
+      <Link to="/jobs" className="nav-link">
         View Jobs
       </Link>
 
       {/* ✅ Show Dashboard based on role */}
       {user?.role === "employer" && (
-        <Link to="/dashboard" style={navLink}>
+        <Link to="/dashboard" className="nav-link">
           Dashboard
         </Link>
       )}
 
       {user?.role === "jobseeker" && (
-        <Link to="/applications" style={navLink}>
+        <Link to="/applications" className="nav-link">
           Dashboard
         </Link>
       )}
 
       {/* ✅ Show Logout only when logged in */}
       {user && (
-        <button
-          onClick={handleLogout}
-          style={{
-            marginLeft: "20px",
-            background: "transparent",
-            color: "white",
-            border: "1px solid white",
-            borderRadius: "5px",
-            padding: "6px 10px",
-            cursor: "pointer",
-          }}
-        >
+        <button onClick={handleLogout} className="btn-logout">
           Logout
         </button>
       )}
     </nav>
   );
 }
-
-const navLink = {
-  color: "white",
-  margin: "0 10px",
-  textDecoration: "none",
-  fontWeight: "bold",
-};
 
 export default Navbar;
